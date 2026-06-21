@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "DevLanding API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "Submit Contact (valid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Иван\",\n  \"phone\": \"+79001234567\",\n  \"email\": \"ivan@example.com\",\n  \"comment\": \"Здравствуйте, хочу заказать сайт\"\n}"
+        },
+        "url": "{{base_url}}/api/contact"
+      }
+    },
+    {
+      "name": "Submit Contact (invalid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\",\n  \"phone\": \"123\",\n  \"email\": \"bad-email\",\n  \"comment\": \"short\"\n}"
+        },
+        "url": "{{base_url}}/api/contact"
+      }
+    },
+    {
+      "name": "Get Metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/metrics"
+      }
+    },
+    {
+      "name": "Get Contacts",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/contacts?limit=5"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://bbadue51mlbke378lu87.containers.yandexcloud.net"
+    }
+  ]
+}
