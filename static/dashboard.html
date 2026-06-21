@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дашборд | API Демо</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <nav class="bg-blue-600 text-white p-4 shadow-md">
+      <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <a href="/" class="text-xl font-bold flex items-center gap-2">
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"
+            />
+          </svg>
+          DevLanding API
+        </a>
+        <div class="space-x-6">
+          <a href="/" class="hover:text-blue-200 transition">Главная</a>
+          <a
+            href="/dashboard"
+            class="hover:text-blue-200 transition font-medium"
+            >Дашборд</a
+          >
+          <a href="/docs" class="hover:text-blue-200 transition">Swagger</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+      <section class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex items-center gap-3 mb-2">
+          <svg
+            class="w-8 h-8 text-blue-600"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+            />
+          </svg>
+          <h2 class="text-2xl font-bold text-gray-900">
+            Панель тестирования API
+          </h2>
+        </div>
+        <p class="text-gray-600">
+          Проверка всех требований: эндпоинты, валидация, AI-интеграция, rate
+          limiting, метрики. Каждая кнопка сопровождается пояснением.
+        </p>
+      </section>
+
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <svg
+                class="w-6 h-6 text-blue-600"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+                />
+              </svg>
+              <h2 class="text-2xl font-bold text-gray-900">
+                Метрики обращений
+              </h2>
+            </div>
+            <p class="text-sm text-gray-500">
+              Данные из
+              <code class="bg-gray-100 px-1 rounded">GET /api/metrics</code> —
+              всего, за сегодня, распределение тональности.
+            </p>
+          </div>
+          <button
+            id="refresh-metrics"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm flex items-center gap-1"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"
+              />
+            </svg>
+            Обновить
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="text-sm text-gray-500">Всего обращений</div>
+            <div
+              id="total-contacts"
+              class="text-3xl font-bold text-gray-900 mt-1"
+            >
+              —
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="text-sm text-gray-500">За сегодня</div>
+            <div
+              id="today-contacts"
+              class="text-3xl font-bold text-gray-900 mt-1"
+            >
+              —
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="text-sm text-gray-500">Тональность</div>
+            <div id="sentiment-distribution" class="text-sm text-gray-700 mt-1">
+              —
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="mb-4">
+          <div class="flex items-center gap-2 mb-1">
+            <svg
+              class="w-6 h-6 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+              />
+            </svg>
+            <h2 class="text-2xl font-bold text-gray-900">
+              Последние обращения
+            </h2>
+          </div>
+          <p class="text-sm text-gray-500">
+            Из
+            <code class="bg-gray-100 px-1 rounded"
+              >GET /api/contacts?limit=10</code
+            >. Колонки <strong>Тональность</strong> и
+            <strong>AI Ответ</strong> заполняются нейросетью (Gemini) или
+            mock-заглушкой.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-blue-600 text-white">
+              <tr>
+                <th class="p-3 text-left">ID</th>
+                <th class="p-3 text-left">Имя</th>
+                <th class="p-3 text-left">Email</th>
+                <th class="p-3 text-left">Комментарий</th>
+                <th class="p-3 text-left">Тональность</th>
+                <th class="p-3 text-left">AI Ответ</th>
+                <th class="p-3 text-left">Дата</th>
+              </tr>
+            </thead>
+            <tbody id="contacts-table-body">
+              <tr>
+                <td colspan="7" class="p-3 text-center text-gray-500">
+                  Загрузка...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center gap-2 mb-4">
+          <svg
+            class="w-6 h-6 text-blue-600"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"
+            />
+          </svg>
+          <h2 class="text-2xl font-bold text-gray-900">Ручные тесты API</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 mb-4">
+          <div class="flex items-start justify-between flex-wrap gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <svg
+                  class="w-5 h-5 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+                  />
+                </svg>
+                <h3 class="font-semibold text-lg">Health Check</h3>
+              </div>
+              <p class="text-sm text-gray-500">
+                Проверка <code>GET /api/health</code>. Ожидается
+                <code>{"status":"ok"}</code>.
+              </p>
+            </div>
+            <button
+              id="test-health"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm"
+            >
+              Проверить
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 mb-4">
+          <div class="flex items-start justify-between flex-wrap gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <svg
+                  class="w-5 h-5 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+                  />
+                </svg>
+                <h3 class="font-semibold text-lg">Валидация</h3>
+              </div>
+              <p class="text-sm text-gray-500">
+                Отправка некорректных данных. Ожидается
+                <code>422 Unprocessable Entity</code> с ошибками.
+              </p>
+            </div>
+            <button
+              id="test-validation"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm"
+            >
+              Проверить
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 mb-4">
+          <div class="flex items-start justify-between flex-wrap gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <svg
+                  class="w-5 h-5 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
+                  />
+                </svg>
+                <h3 class="font-semibold text-lg">Отправка формы (AI)</h3>
+              </div>
+              <p class="text-sm text-gray-500">
+                Корректная форма через <code>POST /api/contact</code>. Запускает
+                AI-анализ и генерацию ответа, отправляет email. Ожидается
+                <code>201 Created</code>.
+              </p>
+            </div>
+            <button
+              id="test-contact"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm"
+            >
+              Отправить
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 mb-4">
+          <div class="flex items-start justify-between flex-wrap gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <svg
+                  class="w-5 h-5 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <h3 class="font-semibold text-lg">Rate Limiting</h3>
+              </div>
+              <p class="text-sm text-gray-500">
+                6 запросов подряд. Первые 5 — <code>201</code>, шестой —
+                <code>429 Too Many Requests</code>.
+              </p>
+            </div>
+            <button
+              id="test-rate-limit"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm"
+            >
+              Запустить
+            </button>
+          </div>
+          <div id="rate-limit-results" class="mt-3 hidden">
+            <h4 class="font-medium text-gray-800 mb-2">Результаты:</h4>
+            <div id="rate-limit-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <p class="text-sm text-gray-500 mb-2">
+            Последний ответ сервера (JSON):
+          </p>
+          <div
+            id="test-result"
+            class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm overflow-x-auto min-h-[60px] whitespace-pre-wrap"
+          >
+            Нажмите кнопку выше...
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center gap-2 mb-4">
+          <svg
+            class="w-6 h-6 text-blue-600"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4.5 12.75l6 6 9-13.5"
+            />
+          </svg>
+          <h2 class="text-2xl font-bold text-gray-900">Автоматические тесты</h2>
+        </div>
+        <p class="text-sm text-gray-500 mb-4">
+          Запуск всех проверок через <code>GET /api/run-tests</code>.
+        </p>
+        <button
+          id="run-all-tests"
+          class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition flex items-center gap-2 text-lg"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"
+            />
+          </svg>
+          Прогнать все тесты
+        </button>
+        <div
+          id="test-results"
+          class="mt-4 bg-white rounded-xl shadow-sm p-6 space-y-3"
+        >
+          <p class="text-gray-500">Ожидание запуска...</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+  </body>
+</html>

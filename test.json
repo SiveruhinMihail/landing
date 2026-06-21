@@ -1,0 +1,6 @@
+{
+  "name": "Test",
+  "phone": "+79001234567",
+  "email": "test@test.com",
+  "comment": "Testing rate limit"
+}
